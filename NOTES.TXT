@@ -1,0 +1,170 @@
+RAG (RETRIEVAL AUGMENTED GENERATION)
+
+# IS BACKBONE OF AI DATA ENGINEERING.
+
+# Equivalent to DB.
+
+
+# Database,Dataware House , MySql and Datalake   -------->   ALL with RAG Also there
+           (2024-2025)                                                  (2025 - future)
+
+# Rag will aprroach mostly all the database.
+
+***EMBEDDINGS (DATA TYPE THAT WE ADD IN RAG DB) + META DATA***
+It is the meaning that a machine can undersatnd and it is a vector.
+
+
+# CHATBOTS - FOR BUSINESS AND NOT FOR CUSTOMER. 
+    QUESTION (Prompt):
+     My last month was - XYZ.
+     How much revenue we made last month.
+     
+    Problem:
+     Computer does not know our langauge then how did it decode the question and gave us the answer in our langauge.
+    
+    Explaination :
+     The prompt that we pass to LLM, now the LLM (OPENAI Models) will 
+     convert this prompt into VECTOR (Graph) and this vector is called EMBEDDING Vector  which a machine or a model can understand.
+
+     [-1.0, 2.3, 4.1, ....]
+
+     Now EMBEDDING Vector will go to another Model and provide us the response in our langauge.
+     It is NLP as it converts vector to message.
+
+    MONGODB - Stores Data in key value pair.
+    RAG - Stores Data in EMBEDDING.
+
+    MYSQL - Tabular Data.
+    MONGODB - {"KEY" : "Value"}.
+    RAG - EMBEDDINGS[-1,8,9,9,6,......] 
+
+
+    Size of the vector (Embeded model):
+        Each prompt is converted to same size of the vector which goes to the generation model.
+        [1536] It is decided by LLM Model company and that features and dimensions.
+
+        What type of prompt it is to convert it to vector. 
+
+*** VECTOR DATABASE - RAG - VECTOR STORE ***
+  RAG - It is the end to end PROCESS to store the embeddings in the vector db.
+  VECTOR DATABASE - [1,2,3,3,4,...] + Meta Data [1]
+                    [1,2,3,3,4,...] + Meta Data [2]
+                    [1,2,3,3,4,...] + Meta Data [3]
+                    [1,2,3,3,4,...] + Meta Data [4]
+                    [1,2,3,3,4,...] + Meta Data [5]
+
+  Y Vector Store or Vector Db?
+     USER   -> WHAT IS LLM ? -> Chatgpt (Trained March 2025) and gives the ans to user.
+      This we get ans as it is trained earlier 
+    
+     USER   -> WHAT'S the weather today ?  -> Chatgpt (Trained March 2025)  and gives the ans to user   <-  ->tools (WEBSEARCH).
+      This also we get answer though it after the training date bcz it has access to tools
+     
+     USER   -> How Much revenue we made ?-> Chatgpt (Trained March 2025) and not give the answer.
+      It cannot answer the question.
+
+      Solution -  With Vector DB.
+
+               USER  ->  CHATGPT -> <-  Vector DB (Revenue PDFS, YTD Sales, Excel Sheets, Text Files)
+
+               Y DO WE NEED TO MAKE DATA AVAILABLE TO THE RAG DB.
+
+      WE/COMPANIES ONLY USE THE AI MODEL INSTEAD OF THEIR DB THEY RUN THE MODEL ON THEIR OWN DB OR RAG DB.  
+
+
+*** RAG END-TO-END PROCESS ***
+    It is a Technique that combines document retrieval with generative 
+    models (LLMS) to answer queries using both external knowledge and 
+    langauge  generation.
+
+    Step-1 : Document Preparation (Input) to Text
+            - Add multiple document (PDF, IMAGES, FILES)
+            - PDF has 10k pages, 100 images, Files has 20k pages.
+            
+    Step-2 : Chunking 
+            - We divide the data in small chunks
+              Y ?
+              - If we want what was our revenue then it will get from the chunk which has the data.
+                So this will help in less token 
+
+
+    Step-3 : Chunks will be converted to vector (Embeddded Vector && MApping)      
+            - [ ] ->  [1,3,6,......]
+            - [ ] ->  [1,3,6,......]
+            - [ ] ->  [1,3,6,......]
+            - [ ] ->  [1,3,6,......]
+            
+            - [ ] ->  [1,3,6,......]
+
+    Step-4 : Store then in Vector Store 
+            - [1,2,3,.....] -> 1(metadata)
+            - [1,2,3,.....] -> 1(metadata)
+            - [1,2,3,.....] -> 1(metadata)
+            - [1,2,3,.....] -> 1(metadata)
+            - [1,2,3,.....] -> 1(metadata)
+            - [1,2,3,.....] -> 1(metadata)
+
+    Step-5: Semantic Search 
+
+           - USER -> How much revenue made?-> (LLM) -> Vector -> LLM (Semantic Search or Cosine Search) -> <- Vector Store
+
+           We will pass top 3 chunks.
+           Cosine similarity
+          
+
+           - Top 3 vectors which will be similar will be picked up.
+            [ -1,9,6,7.....]
+            [ -1,9,6,7.....]
+            [ -1,9,6,7.....]
+
+            - will map to their respected chunks.
+
+
+            - this chunk would go to the model as a context.
+
+             - Then Model will give the response.
+
+*** RAG Implementation ***
+
+# CLAUDE API KEY
+
+
+# LANGCHAIN
+   
+
+
+
+
+
+        
+
+
+    
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+ 
+
+
+
+
+ 
